@@ -1,0 +1,17 @@
+# Runtime state - never publish
+logs/
+backups/
+proposals/
+.kb-ops/
+__pycache__/
+*.pyc
+
+# Private knowledge bases must stay local
+knowledge-base/
+*.local.md
+
+# Sensitive patterns
+*身份证*
+*病历*
+*案件*
+.env
