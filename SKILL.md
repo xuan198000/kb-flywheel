@@ -43,7 +43,7 @@ The result: the knowledge base gets sharper over time (a flywheel), instead of b
 
 ```bash
 python scripts/kb_preflight.py check --question "the user's full question"
-python scripts/kb_preflight.py mark "<abs path>" ["<abs path>" ...]
+python scripts/kb_preflight.py mark "/absolute/path/A.md" "/absolute/path/B.md"
 python scripts/kb_preflight.py verify
 ```
 
@@ -74,11 +74,11 @@ Produces a proposal file. It never edits the knowledge base. The evidence counte
 ### Step 4 — Apply (only after the human says yes)
 
 ```bash
-python scripts/kb_apply.py "<proposal.md>" --confirm
+python scripts/kb_apply.py "proposals/2026-12-20-101806-abc123.md" --confirm
 ```
 
 Refuses to run if: no `--confirm`, evidence count < 2, the appended wording is still a placeholder, or the target file is missing. On success it:
-1. Backs up the target file and CHANGELOG to `backups/<timestamp>/`.
+1. Backs up the target file and CHANGELOG to a timestamped `backups/` folder.
 2. Appends the rule to the **end** of the target file (bumps version + updated date if it is `GLOBAL.md`).
 3. Writes a CHANGELOG entry and an apply log.
 4. Prints the rollback path.
@@ -88,7 +88,7 @@ Refuses to run if: no `--confirm`, evidence count < 2, the appended wording is s
 After writeback, run a fake question that should hit the new rule:
 
 ```bash
-python scripts/kb_preflight.py check --question "<a question using the new trigger words>"
+python scripts/kb_preflight.py check --question "a question using the new trigger words"
 ```
 
 If the new rule file is not in the must-read list, the rule was stored but can never be triggered — that is a failed loop. Fix the trigger table and re-check.
@@ -96,7 +96,7 @@ If the new rule file is not in the must-read list, the rule was stored but can n
 ## Knowledge base layout assumed by the scripts
 
 ```
-<kb-root>/
+knowledge-base/                     # the KB_ROOT directory
 ├── AGENTS.md                       # AI entry: load order + file responsibilities
 └── 00-AI提示词中枢/
     ├── GLOBAL.md                   # global rules + "触发词索引" table
